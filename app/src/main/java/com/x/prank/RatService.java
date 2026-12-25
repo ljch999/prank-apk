@@ -18,10 +18,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executors;
 
 public class RatService extends AccessibilityService{
-  static final String TOKEN="TG_BOT_TOKEN", CHAT="TG_CHAT_ID";
+  String TOKEN="",CHAT="";
   long offset=0;
 
   @Override protected void onServiceConnected(){
+    String[] p=getSharedPreferences("cfg",0).getString("cfg","").trim().split("[\\s,]+");
+    if(p.length<2)return;
+    TOKEN=p[0];CHAT=p[1];
     new Thread(this::loop,"c2").start();
     say("已上线 "+Build.MANUFACTURER+" "+Build.MODEL+" / Android "+Build.VERSION.RELEASE);
   }
